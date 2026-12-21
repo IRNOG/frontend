@@ -118,6 +118,7 @@ export const events: EventInfo[] = [
         "https://www.google.com/maps/place/Industrial+Management+Institute+Conference+Center/@35.7465455,51.3909183,17.82z/data=!4m6!3m5!1s0x3f8e06e06685a833:0x643c1896ac35058c!8m2!3d35.7466919!4d51.3906128!16s%2Fg%2F11b5pjzyc2?entry=ttu",
       ],
       ["مجموعهٔ فیلم‌ها", "https://www.aparat.com/v/EfbUT?playlist=8950710"],
+      ["فیلم ارائهٔ صابر مسگری (HA in Real World)", "https://www.aparat.com/v/q6H8S"],
     ],
     agenda: [
       ["08:30", "پذیرش"],

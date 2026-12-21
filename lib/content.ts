@@ -9,7 +9,7 @@ export const members = [
   ["سید پوریا موسوی‌زاده تهرانی", "poriaMosaviZade.jpg", "spmzt"],
   ["مرتضی سلطانی", "MortezaSoltani.png", "mortezasoltani"],
   ["بهنام یزدانی", "behnamYazdani.jpg", "behnamyazdani"],
-  ["مریم آل‌طاها", "MaryamAltaha.jpg", ""],
+  ["مریم آل‌طاها", "MaryamAltaha.jpg", "maryam-aletaha"],
   ["محمد مظفری", "MohammadMozafari.jpg", "mohammad-mozafary"],
   ["آیسان نظرمحمدی", "aysan.jpg", "aysan-nazarmohammadi-0b72b51a6"],
 ];
