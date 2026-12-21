@@ -231,15 +231,28 @@ test("event archive serves its own photos, sponsors and original rules", () => {
   assert.ok(html("rules").includes('id="original"'));
 });
 
-test("gallery lists distinct full-size photos and links the separate Shiraz archive", () => {
+test("gallery links dated albums, history and the external Shiraz archive", () => {
   const page = html("gallery");
   assert.ok(html("index").includes('href="/gallery"'));
   assert.ok(page.includes('href="https://t.me/irnog/267"'));
-  const images = [...page.matchAll(/<a href="(\/(?:gallery|events|wp-content)\/[^"]+)"><img/g)].map(
-    (m) => m[1],
-  );
+  assert.ok(!page.includes('href="/gallery/6"'));
+  assert.ok(!page.includes('href="/gallery/3"'));
+  const years = [...page.matchAll(/href="#album-(\d+)">([۰-۹]+)</g)].map((m) => m.slice(1));
+  assert.deepEqual(years, [
+    ["7", "۱۴۰۴"], ["6", "۱۴۰۳"], ["5", "۱۴۰۲"],
+    ["4", "۱۴۰۰"], ["2", "۱۳۹۷"], ["1", "۱۳۹۶"],
+  ]);
+  for (const [id] of years) assert.ok(page.includes('href="/irnog/' + id + '"'));
+  const images = [];
+  for (const [slug, count] of Object.entries({ 7: 39, 5: 10, 4: 8, 2: 1, 1: 48, history: 6 })) {
+    assert.ok(page.includes('href="/gallery/' + slug + '"'));
+    const album = html("gallery/" + slug);
+    assert.ok(album.includes('href="/gallery"'));
+    const photos = [...album.matchAll(/<a href="(\/(?:gallery|events|wp-content)\/[^"]+)"><img/g)];
+    assert.equal(photos.length, count, slug);
+    images.push(...photos.map((m) => m[1]));
+  }
   assert.equal(images.length, 112);
   const originals = new Set(images.map((path) => readFileSync("out" + path, "base64")));
   assert.equal(originals.size, images.length);
-  for (const id of [1, 2, 4, 5, 6, 7]) assert.ok(page.includes('href="/irnog/' + id + '"'));
 });

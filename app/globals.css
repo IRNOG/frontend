@@ -1795,55 +1795,121 @@ footer a:hover {
   }
 }
 
-.albumTabs,
-.albumHeading,
-.albumExternal,
+.albumYears,
+.albumDetails,
+.albumMeta,
+.albumMeta span,
+.albumMeta a,
 .photoBar,
-.photoArrows,
-.albumHeading a {
+.photoArrows {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.albumTabs {
+.albumYears,
+.albumDetails {
   flex-wrap: wrap;
-  margin: 25px 0;
+  margin-block: 20px 32px;
 }
-.albumTabs button {
+.albumYears a {
   border: 1px solid var(--line);
   border-radius: 24px;
-  padding: 7px 16px;
-  font-size: 15px;
+  padding: 5px 18px;
   background: var(--paper);
   color: var(--ink);
+  font-weight: 600;
 }
-.albumTabs button:hover {
+.albumYears a:hover,
+.albumCard:target {
   border-color: var(--orange);
+  box-shadow: 0 0 0 2px var(--orange);
 }
-.albumTabs [aria-pressed="true"] {
-  background: var(--night);
+.albumGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: clamp(18px, 2vw, 32px);
+}
+.albumCard {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  scroll-margin-top: 5rem;
+}
+.albumCard > a {
+  flex: 1;
+  display: block;
+  border-radius: inherit;
+}
+.albumCover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: var(--soft);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.albumCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.albumTelegram {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
   color: white;
-  border-color: var(--orange);
+  font-weight: 600;
+  background:
+    radial-gradient(circle, #ffffff24 1px, transparent 1.5px) 0 0 / 18px 18px,
+    linear-gradient(125deg, #0b1f3a, #185584);
 }
-.album {
-  margin-block: 36px 54px;
+.albumTelegram svg {
+  color: #a0dcff;
 }
-.albumHeading {
-  justify-content: space-between;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
+.albumCover strong {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  background: #0b1f3ae6;
+  color: white;
+  border-inline-start: 3px solid var(--orange);
+  padding: 0 12px;
+  border-radius: 5px;
+  font-size: 20px;
 }
-.albumHeading span {
-  font-size: 14px;
+.albumLabel {
+  padding: 16px 20px 12px;
+}
+.albumLabel h2 {
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+.albumLabel span,
+.albumMeta {
+  font-size: 15px;
   color: var(--sub);
 }
-.albumExternal {
-  padding: 20px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  border-radius: var(--radius);
-  color: var(--blue);
+.albumMeta,
+.albumDetails {
   justify-content: space-between;
+  flex-wrap: wrap;
+}
+.albumMeta {
+  margin-inline: 20px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+.albumMeta a {
+  color: var(--blue);
+}
+.albumMeta a:hover,
+.albumCard > a:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--orange);
 }
 .photoWall {
   display: grid;
@@ -1927,14 +1993,14 @@ body:has(.photoViewer[open]) {
   right: 10px;
 }
 @media (max-width: 600px) {
-  .albumTabs button {
+  .albumYears a {
     font-size: 14px;
     padding: 6px 12px;
   }
   .photoBar {
     padding: 12px;
   }
-  .albumHeading a {
+  .albumDetails a {
     font-size: 14px;
   }
 }

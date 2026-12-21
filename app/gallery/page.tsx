@@ -1,60 +1,63 @@
+import { ArrowLeft, ExternalLink, Images, Send } from "lucide-react";
 import { Page } from "@/components/common";
-import { Albums } from "./albums";
-import archive from "@/lib/archive-media.json";
-import extras from "@/lib/gallery.json";
-import { events, fa, galleryUrl, reportUrl } from "@/lib/events";
+import { fa } from "@/lib/events";
+import { albums } from "./data";
 
 export const metadata = { title: "گالری عکس ایرناگ" };
-const credits = [
-  ["ابر آسیاتک", galleryUrl],
-  ["رایپ لبز", reportUrl],
-  ["رایپ لبز", "https://labs.ripe.net/author/milad_afshari_1/the-irnog4-meeting/"],
-  ["رایپ لبز", "https://labs.ripe.net/author/milad_afshari_1/the-first-iranian-nog-irnog1/"],
-  ["پیوست", "https://peivast.com/p/121890"],
-  ["پیوست", "https://peivast.com/p/124312"],
-];
-const local = [
-  ...archive["1"].map((src, i) => ({
-    event: 1,
-    src,
-    preview: archive.thumbnails[i],
-    caption: "نخستین همایش ایرناگ در سالن پیام",
-    source: -1,
-  })),
-  ...[archive["5"][0], ...archive["5"].slice(9)].map((src) => ({
-    event: 5,
-    src,
-    preview: src,
-    caption: "پنجمین همایش ایرناگ در تهران",
-    source: -1,
-  })),
-  {
-    event: 2,
-    src: archive["2"][0],
-    preview: archive["2"][0],
-    caption: "مرکز همایش‌های رایزن، محل برگزاری ایرناگ دوم",
-    source: -1,
-  },
-];
-const albums = [
-  ...events.map((e) => ({ id: e.id, title: "ایرناگ " + fa(e.id) + " · " + e.city, date: e.date })),
-  { id: 0, title: "تاریخچهٔ ایرناگ", date: "از نشست‌های نخستین تا شکل‌گیری گروه" },
-]
-  .map((album) => ({
-    ...album,
-    photos: [...local, ...extras]
-      .filter((item) => item.event === album.id)
-      .map((item) => ({ ...item, credit: credits[item.source] ?? null })),
-  }))
-  .filter((a) => a.photos.length || a.id === 6);
+const covers: Record<number, string> = {
+  7: "/events/group.jpg",
+  5: "/events/fifth.jpg",
+  1: "/events/tehran.jpg",
+};
+const total = albums.reduce((sum, album) => sum + album.photos.length, 0);
 
 export default function PhotosPage() {
   return (
-    <Page
-      title="گالری عکس"
-      summary="از نخستین گردهمایی تهران تا کارگاه‌های اصفهان. برای دیدن عکس در اندازهٔ کامل، روی آن بزنید."
-    >
-      <Albums albums={albums} />
+    <Page title="گالری عکس" summary={fa(total) + " عکس از گردهمایی‌های ایرناگ، از تهران تا اصفهان"}>
+      <nav className="albumYears" aria-label="پرش به سال همایش">
+        {albums.map((a) => (
+          <a key={a.id} href={"#album-" + a.slug}>{a.year || "تاریخچه"}</a>
+        ))}
+      </nav>
+      <div className="albumGrid">
+        {albums.map((a) => {
+          const external = a.id === 6;
+          const cover = covers[a.id] ?? a.photos[0]?.src;
+          return (
+            <article className="albumCard" id={"album-" + a.slug} key={a.id} tabIndex={-1}>
+              <a href={external ? "https://t.me/irnog/267" : "/gallery/" + a.slug}>
+                <div className="albumCover">
+                  {external ? (
+                    <div className="albumTelegram">
+                      <Send size={40} strokeWidth={1.5} aria-hidden="true" />
+                      <span>آلبوم شیراز در تلگرام</span>
+                    </div>
+                  ) : (
+                    <img src={cover} alt="" loading="lazy" />
+                  )}
+                  <strong>{a.year || "تاریخچه"}</strong>
+                </div>
+                <div className="albumLabel">
+                  <h2>{a.title}</h2>
+                  <span>{a.date}</span>
+                </div>
+              </a>
+              <div className="albumMeta">
+                {external ? (
+                  <span><ExternalLink size={16} /> مشاهده در تلگرام</span>
+                ) : (
+                  <span><Images size={16} /> {fa(a.photos.length)} عکس</span>
+                )}
+                {a.id > 0 && (
+                  <a href={"/irnog/" + a.id} aria-label={"صفحهٔ همایش " + a.title}>
+                    صفحهٔ همایش <ArrowLeft size={16} />
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </Page>
   );
 }
