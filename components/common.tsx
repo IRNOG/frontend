@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpLeft, CalendarDays, MapPin } from "lucide-react";
-import { members, persianDate, social, type Post } from "@/lib/content";
+import { committees, persianDate, social, type Post } from "@/lib/content";
 import { fa, type EventInfo } from "@/lib/events";
 
 export function Page({
@@ -85,7 +85,23 @@ export function NewsCard({ post }: { post: Post }) {
   );
 }
 
-export function Committee() {
+export function Committees({ home = false }: { home?: boolean }) {
+  return committees.map(({ id, title, members }) => (
+    <section className="committeeGroup" key={id} id={id} aria-labelledby={id + "-title"}>
+      <div className="sectionTitle">
+        <h2 id={id + "-title"}>{title}</h2>
+        {home && (
+          <a className="textlink" href={"/committee#" + id}>
+            اعضای کمیته <ArrowLeft size={18} />
+          </a>
+        )}
+      </div>
+      <Committee members={members} />
+    </section>
+  ));
+}
+
+function Committee({ members }: { members: string[][] }) {
   return (
     <ul className="team">
       {members.map(([name, image, profile]) => {

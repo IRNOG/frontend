@@ -46,7 +46,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <div>
                   <strong>دربارهٔ ایرناگ</strong>
                   <a href="/about">آشنایی با گروه</a>
-                  <a href="/committee">کمیتهٔ برنامه‌ریزی</a>
+                  <a href="/committee">کمیته‌های ایرناگ</a>
                   <a href="/rules">شیوه‌نامه</a>
                   <a href="/gallery">گالری عکس</a>
                 </div>

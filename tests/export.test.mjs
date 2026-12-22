@@ -119,12 +119,34 @@ test("committee portraits are distinct and the retired entry is absent", () => {
     const portraits = [...page.matchAll(/<img[^>]*src="(\/pics\/[^"]+)"/g)].map((m) => m[1]);
     assert.equal(new Set(portraits.map((path) => readFileSync("out" + path, "base64"))).size, 11);
     assert.ok(portraits.includes("/pics/vahid.png"));
-    const team = page.match(/<ul class="team">(.+?)<\/ul>/s)[1];
-    assert.equal(team.match(/<li>/g)?.length, 11);
-    assert.equal(team.match(/<span>آیسان نظرمحمدی<\/span>/g)?.length, 1);
-    assert.ok(team.includes("https://www.linkedin.com/in/aysan-nazarmohammadi-0b72b51a6/"));
+    const groups = [...page.matchAll(/<section class="committeeGroup"[^>]*id="([^"]+)"[^>]*>(.*?)<\/section>/gs)];
+    assert.deepEqual(groups.map((m) => m[1]), ["steering", "program"]);
+    const profiles = groups.map(([, , section]) =>
+      [...section.matchAll(/href="https:\/\/www\.linkedin\.com\/in\/([^/]+)\/"/g)].map((m) => m[1]),
+    );
+    assert.deepEqual(profiles, [
+      ["miladafshari", "vahabzadeh", "mortezasoltani", "vahid-shahbazian-fard-jahromy", "spmzt"],
+      ["souzangar", "ehsan-ghazizadeh", "behnamyazdani", "maryam-aletaha", "mohammad-mozafary",
+        "aysan-nazarmohammadi-0b72b51a6"],
+    ]);
+    assert.match(groups[0][2], /کمیتهٔ راهبری/);
+    assert.match(groups[1][2], /کمیتهٔ برنامه‌ریزی/);
+    assert.equal(portraits.length, 11);
+    assert.equal(groups[1][2].match(/<span>آیسان نظرمحمدی<\/span>/g)?.length, 1);
     assert.ok(portraits.includes("/pics/aysan.jpg"));
   }
+});
+test("committee history preserves dated rosters outside the current lists", () => {
+  const page = html("committee/history");
+  assert.match(html("index"), /id="about-links"[^>]*>.*?href="\/committee\/history"/s);
+  assert.doesNotMatch(html("committee"), /ligowave|لیگُوویو/);
+  const records = [...page.matchAll(/<time dateTime="([^"]+)".*?<ul>(.*?)<\/ul>/gis)];
+  assert.deepEqual(records.map((m) => m[1]), ["2026-12-21", "2025-03-10"]);
+  for (const record of records) assert.equal(record[2].match(/<li>/g)?.length, 11);
+  assert.match(records[0][2], /آیسان نظرمحمدی/);
+  assert.doesNotMatch(records[0][2], /ابراهیم کشیزاده/);
+  assert.match(records[1][2], /ابراهیم کشیزاده/);
+  assert.doesNotMatch(records[1][2], /آیسان نظرمحمدی/);
 });
 test("registration and proposals do not simulate submission", () => {
   assert.match(html("buyTicket"), /ثبت‌نام باز نیست/);

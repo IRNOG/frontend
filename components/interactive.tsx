@@ -17,7 +17,8 @@ const links = [
 ];
 const more = [
   ["معرفی گروه", "/about"],
-  ["کمیتهٔ برنامه‌ریزی", "/committee"],
+  ["کمیته‌های ایرناگ", "/committee"],
+  ["تاریخچهٔ کمیتهٔ برنامه‌ریزی", "/committee/history"],
   ["شیوه‌نامه", "/rules"],
 ];
 export function Navigation() {
