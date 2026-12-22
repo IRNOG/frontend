@@ -13,6 +13,7 @@ const links = [
   ["اخبار", "/news"],
   ["گالری عکس", "/gallery"],
   ["دربارهٔ ایرناگ", "/about"],
+  ["ابزارها", "/tools"],
   ["تماس با ما", "/contact"],
 ];
 const more = [
@@ -20,18 +21,24 @@ const more = [
   ["کمیتهٔ برنامه‌ریزی", "/committee"],
   ["شیوه‌نامه", "/rules"],
 ];
+const tools = [
+  ["بررسی گواهی SSL", "/tools/sslchk"],
+  ["نقشه و نگاه BGP", "/tools/bgpmap"],
+  ["بررسی وضعیت شبکه", "/tools/netstats"],
+];
 export function Navigation() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState<"about" | "tools" | null>(null);
   const nav = useRef<HTMLElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
   const about = useRef<HTMLButtonElement>(null);
+  const toolsMenu = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     function close(e: Event) {
       if (!nav.current?.contains(e.target as Node)) {
         setOpen(false);
-        setExpanded(false);
+        setExpanded(null);
       }
     }
     document.addEventListener("pointerdown", close);
@@ -47,8 +54,9 @@ export function Navigation() {
       onKeyDown={(e) => {
         if (e.key !== "Escape") return;
         if (expanded) {
-          setExpanded(false);
-          about.current?.focus();
+          const current = expanded;
+          setExpanded(null);
+          (current === "tools" ? toolsMenu : about).current?.focus();
         } else if (open) {
           setOpen(false);
           menu.current?.focus();
@@ -66,7 +74,7 @@ export function Navigation() {
           aria-expanded={open}
           onClick={() => {
             setOpen(!open);
-            setExpanded(false);
+            setExpanded(null);
           }}
           aria-label={open ? "بستن فهرست" : "باز کردن فهرست"}
         >
@@ -74,19 +82,30 @@ export function Navigation() {
         </button>
         <nav id="links" aria-label="فهرست اصلی" className={open ? "open" : ""}>
           {links.map(([label, href]) =>
-            href === "/about" ? (
+            href === "/about" || href === "/tools" ? (
               <div key={href} className="more">
                 <button
-                  ref={about}
-                  aria-expanded={expanded}
-                  aria-controls="about-links"
-                  onClick={() => setExpanded(!expanded)}
+                  ref={href === "/about" ? about : toolsMenu}
+                  aria-expanded={expanded === (href === "/about" ? "about" : "tools")}
+                  aria-controls={href === "/about" ? "about-links" : "tool-links"}
+                  onClick={() =>
+                    setExpanded(
+                      expanded === (href === "/about" ? "about" : "tools")
+                        ? null
+                        : href === "/about"
+                          ? "about"
+                          : "tools",
+                    )
+                  }
                 >
                   {label}
                   <ChevronDown size={16} />
                 </button>
-                <div id="about-links" hidden={!expanded}>
-                  {more.map(([name, url]) => (
+                <div
+                  id={href === "/about" ? "about-links" : "tool-links"}
+                  hidden={expanded !== (href === "/about" ? "about" : "tools")}
+                >
+                  {(href === "/about" ? more : tools).map(([name, url]) => (
                     <a key={url} href={url} aria-current={path === url ? "page" : undefined}>
                       {name}
                     </a>
