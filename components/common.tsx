@@ -1,7 +1,6 @@
 import { ArrowLeft, ArrowUpLeft, CalendarDays, MapPin } from "lucide-react";
-import { committees, persianDate, social, type Post } from "@/lib/content";
-import { fa, type EventInfo } from "@/lib/events";
-
+import { members, persianDate, social, type Post } from "@/lib/content";
+import { events, fa, yearOf, type EventInfo } from "@/lib/events";
 export function Page({
   title,
   parent,
@@ -140,5 +139,63 @@ export function SocialLinks() {
         </a>
       ))}
     </div>
+  );
+}
+
+// Timeline of past editions, oldest first. Consecutive editions in the same city
+// share one label. The last node is an empty placeholder for the next edition.
+export function EditionsTimeline() {
+  const list = [...events].reverse();
+  const total = list.length + 1;
+  const groups: { city: string; start: number; count: number }[] = [];
+  list.forEach((e, i) => {
+    const last = groups.at(-1);
+    if (last?.city === e.city) last.count++;
+    else groups.push({ city: e.city, start: i + 1, count: 1 });
+  });
+  // Node centres in the SVG's own coordinates (the page is RTL, so column 1 is on the right).
+  const width = total * 100;
+  const x = (n: number) => width - 100 * (n - 0.5);
+  const arcs = Array.from({ length: total - 1 }, (_, i) => i + 1);
+  const css = (vars: Record<string, string | number>) => vars as React.CSSProperties;
+  return (
+    <nav className="timeline" aria-label="خط زمانی همایش‌ها" style={css({ "--total": total })}>
+      <svg className="tlArc" viewBox={`0 0 ${width} 40`} preserveAspectRatio="none" aria-hidden="true">
+        {arcs.slice(0, -1).map((n) => (
+          <path key={"far" + n} className="far" d={`M${x(n)} 34Q${(x(n) + x(n + 2)) / 2} -22 ${x(n + 2)} 34`} />
+        ))}
+        {arcs.map((n) => (
+          <path key={"near" + n} className="near" d={`M${x(n)} 34Q${(x(n) + x(n + 1)) / 2} 6 ${x(n + 1)} 34`} />
+        ))}
+      </svg>
+      <div className="tlLine" aria-hidden="true">
+        <i />
+      </div>
+      <ol className="tlGrid">
+        {list.map((e, i) => (
+          <li
+            key={e.id}
+            className={"tlNode" + (i === list.length - 1 ? " latest" : "")}
+            style={css({ "--c": i + 1 })}
+          >
+            <a href={"/irnog/" + e.id} aria-label={`ایرناگ ${fa(e.id)}، ${e.city}، ${yearOf(e)}`}>
+              <span className="tlDot">{fa(e.id)}</span>
+              <span className="tlYear">{fa(yearOf(e))}</span>
+            </a>
+          </li>
+        ))}
+        <li className="tlNode next" aria-hidden="true" style={css({ "--c": total })}>
+          <span>
+            <span className="tlDot" />
+          </span>
+        </li>
+        {groups.map((g) => (
+          <li key={g.start} className="tlCity" aria-hidden="true" style={css({ "--s": g.start, "--n": g.count })}>
+            <MapPin size={15} />
+            {g.city}
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }

@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpLeft, CalendarDays, MapPin, Video } from "lucide-react";
-import { Committees, NewsCard, SectionTitle } from "@/components/common";
+import { Committee, EditionsTimeline, NewsCard, SectionTitle } from "@/components/common";
 import { photos, posts } from "@/lib/content";
 import { events, fa } from "@/lib/events";
 
@@ -37,17 +37,13 @@ export default function Home() {
       <section className="archive" id="events">
         <div className="wrap">
           <div className="editions">
-            <h2>آرشیو همایش‌ها</h2>
-            <div>
-              {events.map((e) => (
-                <a href={"/irnog/" + e.id} key={e.id} aria-label={"ایرناگ " + fa(e.id) + "، " + e.city}>
-                  {fa(e.id)}
-                </a>
-              ))}
+            <div className="editionsHead">
+              <h2>آرشیو همایش‌ها</h2>
+              <a className="textlink" href="/irnog">
+                همهٔ همایش‌ها <ArrowLeft size={17} />
+              </a>
             </div>
-            <a className="textlink" href="/irnog">
-              همهٔ همایش‌ها <ArrowLeft size={17} />
-            </a>
+            <EditionsTimeline />
           </div>
           <article className="spotlight">
             <div>

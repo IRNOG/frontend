@@ -3,6 +3,8 @@ import media from "./media.json";
 export const fa = (text: string | number) =>
   String(text).replace(/[0-9]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
 
+export const yearOf = (e: { date: string }) => e.date.split(" ").at(-1) ?? "";
+
 export type EventInfo = {
   id: number;
   date: string;
