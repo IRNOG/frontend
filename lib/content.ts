@@ -1,17 +1,29 @@
 import { galleryUrl, reportUrl } from "./events";
 
-export const members = [
-  ["میلاد افشاری", "miladAfshari.jpg", "miladafshari"],
-  ["وحید شهبازیان", "vahid.png", "vahid-shahbazian-fard-jahromy"],
-  ["شهاب وهاب‌زاده", "shahabVahabzade.jpeg", "vahabzadeh"],
-  ["سعید سوزنگر", "SaeedSozangar.jpg", "souzangar"],
-  ["احسان قاضی‌زاده", "ehsanGhazizade.jpg", "ehsan-ghazizadeh"],
-  ["سید پوریا موسوی‌زاده تهرانی", "poriaMosaviZade.jpg", "spmzt"],
-  ["مرتضی سلطانی", "MortezaSoltani.png", "mortezasoltani"],
-  ["بهنام یزدانی", "behnamYazdani.jpg", "behnamyazdani"],
-  ["مریم آل‌طاها", "MaryamAltaha.jpg", "maryam-aletaha"],
-  ["محمد مظفری", "MohammadMozafari.jpg", "mohammad-mozafary"],
-  ["آیسان نظرمحمدی", "aysan.jpg", "aysan-nazarmohammadi-0b72b51a6"],
+export const committees = [
+  {
+    id: "steering",
+    title: "کمیتهٔ راهبری",
+    members: [
+      ["میلاد افشاری", "miladAfshari.jpg", "miladafshari"],
+      ["شهاب وهاب‌زاده", "shahabVahabzade.jpeg", "vahabzadeh"],
+      ["مرتضی سلطانی", "MortezaSoltani.png", "mortezasoltani"],
+      ["وحید شهبازیان", "vahid.png", "vahid-shahbazian-fard-jahromy"],
+      ["سید پوریا موسوی‌زاده تهرانی", "poriaMosaviZade.jpg", "spmzt"],
+    ],
+  },
+  {
+    id: "program",
+    title: "کمیتهٔ برنامه‌ریزی",
+    members: [
+      ["سعید سوزنگر", "SaeedSozangar.jpg", "souzangar"],
+      ["احسان قاضی‌زاده", "ehsanGhazizade.jpg", "ehsan-ghazizadeh"],
+      ["بهنام یزدانی", "behnamYazdani.jpg", "behnamyazdani"],
+      ["مریم آل‌طاها", "MaryamAltaha.jpg", "maryam-aletaha"],
+      ["محمد مظفری", "MohammadMozafari.jpg", "mohammad-mozafary"],
+      ["آیسان نظرمحمدی", "aysan.jpg", "aysan-nazarmohammadi-0b72b51a6"],
+    ],
+  },
 ];
 
 export const photos = [

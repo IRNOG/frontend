@@ -98,8 +98,7 @@ export default function Home() {
       </section>
       <section className="tint" id="committee">
         <div className="wrap block">
-          <SectionTitle title="کمیتهٔ برنامه‌ریزی" link="/committee" label="دربارهٔ کمیته" />
-          <Committee />
+          <Committees home />
         </div>
       </section>
       <nav className="wrap participate" aria-label="مشارکت در ایرناگ">
